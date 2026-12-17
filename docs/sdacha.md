@@ -14,7 +14,7 @@
 | Презентация | [presentation/zashchita.pdf](../presentation/zashchita.pdf) |
 | Таблица заявок | [Lepestok24 — Orders](https://docs.google.com/spreadsheets/d/1CorScvWMog4s36t9rDpHd6LEOpnbFXfwhcrwOLmZunc/edit?gid=15271562#gid=15271562) · доступ преподавателя не подтверждён |
 | Дашборд DataLens | [Учебные заявки](https://datalens.ru/n5rbf7ab0ov65-lepestok-24-uchebnye-zayavki) · доступ преподавателя не подтверждён |
-| Reel с автоответом | Подключение ManyChat остановилось на авторизации Instagram. Для проекта выбран Telegram-бот. |
+| Reel с автоответом | Подключение ManyChat остановилось на авторизации Instagram. Проверен [Telegram-бот с командами «УХОД» и «ОФИС»](telegram-bot.md). |
 
 **Measurement ID GA4:** `G-CNLJ1MD36N`  
 **Доступ Viewer к GA4:** не выдан · адрес преподавателя требуется указать
@@ -30,5 +30,5 @@
 - [x] Схема работы лежит в [docs/scheme.png](scheme.png) и включена в презентацию.
 - [x] Подготовлена презентация из 12 слайдов в PDF. [Текст доклада](../presentation/rech.md) рассчитан на 7 минут вместе с показом.
 
-**Не получилось:** завершить авторизацию Instagram для ManyChat и первый запуск выгрузки GA4. В браузере не подтверждена ошибка на стороне Instagram или ManyChat. Дашборд пока использует данные заявок из Google Sheets.  
+**Не получилось:** завершить авторизацию Instagram для ManyChat и первый запуск выгрузки GA4. В браузере не подтверждена ошибка на стороне Instagram или ManyChat. Дашборд пока использует данные заявок из Google Sheets. Telegram-бот проверен в живом чате.  
 **ИИ:** использовался для подготовки сайта, скриптов, иллюстраций и документации.
