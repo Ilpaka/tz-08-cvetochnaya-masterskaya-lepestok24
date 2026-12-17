@@ -1,0 +1,60 @@
+name: Telegram webhook setup
+on:
+  workflow_dispatch:
+    inputs:
+      connect:
+        description: Register the webhook if there is no existing one
+        type: boolean
+        default: false
+permissions: {}
+concurrency:
+  group: telegram-webhook-setup
+  cancel-in-progress: false
+jobs:
+  webhook:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      BOT_TOKEN: ${{ secrets.LEPESTOK_TEMP_BOT_TOKEN }}
+      WEBHOOK_SECRET: ${{ secrets.LEPESTOK_TEMP_WEBHOOK_SECRET }}
+      CONNECT: ${{ inputs.connect }}
+    steps:
+      - name: Verify the selected bot and webhook
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, os, sys, urllib.request
+          token = os.environ.get('BOT_TOKEN')
+          target = 'https://lepestok24-practice.vercel.app/api/telegram'
+          def call(method, params=None):
+              try:
+                  data = json.dumps(params).encode() if params is not None else None
+                  req = urllib.request.Request('https://api.telegram.org/bot' + token + '/' + method, data=data, headers={'Content-Type': 'application/json'})
+                  with urllib.request.urlopen(req, timeout=15) as response:
+                      output = json.load(response)
+                  if not output.get('ok'):
+                      raise ValueError()
+                  return output['result']
+              except Exception:
+                  sys.exit('Telegram Bot API did not accept ' + method)
+          if not token:
+              sys.exit('Temporary token is absent')
+          if call('getMe')['username'].lower() != 'bcgameslot_game':
+              sys.exit('Bot identity mismatch')
+          state = call('getWebhookInfo')
+          if state.get('url'):
+              if state['url'] == target:
+                  print('This project webhook is already registered')
+                  sys.exit(0)
+              sys.exit('Webhook is occupied by a different endpoint; unchanged')
+          print('The bot has no registered webhook')
+          if os.environ.get('CONNECT') != 'true':
+              sys.exit(0)
+          secret = os.environ.get('WEBHOOK_SECRET')
+          if not secret:
+              sys.exit('Webhook secret is absent')
+          call('setWebhook', {'url': target, 'secret_token': secret, 'allowed_updates': ['message']})
+          if call('getWebhookInfo').get('url') != target:
+              sys.exit('Webhook registration could not be verified')
+          print('The project webhook is registered')
+          PY
